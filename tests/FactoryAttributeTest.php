@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * This file is part of coisa/factory.
  *
@@ -13,24 +11,19 @@ declare(strict_types=1);
  * @license   https://opensource.org/licenses/MIT MIT License
  */
 
-namespace CoiSA\Factory;
+declare(strict_types=1);
+
+namespace CoiSA\Factory\Tests;
 
 use CoiSA\Factory\Attribute\FactoryAttribute;
-use CoiSA\Factory\CallableFactory;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
-/**
- * @requires PHP 8.0
- * @covers \CoiSA\Factory\Attribute\FactoryAttribute
- */
 final class FactoryAttributeTest extends TestCase
 {
-    public function testReturnsTheProvidedFactory(): void
+    public function testPreservesTheProvidedFactoryName(): void
     {
-        $factory = new CallableFactory(static fn () => new stdClass());
-        $attribute = new FactoryAttribute($factory);
+        $attribute = new FactoryAttribute('product.factory');
 
-        self::assertSame($factory, $attribute->getFactory());
+        self::assertSame('product.factory', $attribute->factory);
     }
 }
